@@ -39,7 +39,7 @@ def verify(findings: list[Finding], artifacts, *, provider: str = "kimi",
     def work(f: Finding):
         ctx = "\n\n".join(
             f"{by_id[aid].kind} `{by_id[aid].qualname}` ({by_id[aid].loc}):\n"
-            f"doc: {by_id[aid].docstring or '(none)'}\n{by_id[aid].body[:1800]}"
+            f"doc: {by_id[aid].docstring or '(none)'}\n{by_id[aid].body[:24000]}"
             for aid in f.artifacts if aid in by_id)
         prompt = (f"Claimed {f.kind} contradiction: {f.title}\n"
                   f"Rationale: {f.rationale}\n\nArtifact(s):\n{ctx}\n\n"

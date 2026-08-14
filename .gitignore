@@ -6,3 +6,4 @@ dist/
 build/
 *.jsonl
 !examples/**
+examples/**/__pycache__/

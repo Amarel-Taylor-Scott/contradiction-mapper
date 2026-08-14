@@ -93,9 +93,9 @@ _SYS = (
 def _prompt(a, b, reason) -> str:
     return (f"Flagged because: {reason}\n\n"
             f"Artifact A — {a.kind} `{a.qualname}` ({a.loc})\n"
-            f"doc: {a.docstring or '(none)'}\ncode:\n{a.body[:2400]}\n\n"
+            f"doc: {a.docstring or '(none)'}\ncode:\n{a.body[:30000]}\n\n"
             f"Artifact B — {b.kind} `{b.qualname}` ({b.loc})\n"
-            f"doc: {b.docstring or '(none)'}\ncode:\n{b.body[:2400]}\n\n"
+            f"doc: {b.docstring or '(none)'}\ncode:\n{b.body[:30000]}\n\n"
             f"Do A and B contradict each other?")
 
 

@@ -48,13 +48,19 @@ def available(provider: str = "kimi") -> bool:
         return False
 
 
+# Floor every request up to the model's full output budget — these are reasoning
+# models that need the headroom; the cap is never the binding constraint.
+MAX_TOKENS = int(__import__("os").environ.get("LLM_MAX_TOKENS", "131072"))
+
+
 def ask(system: str, prompt: str, *, provider: str = "kimi",
-        model: str | None = None, max_tokens: int = 1600):
+        model: str | None = None, max_tokens: int = 0):
     try:
         res = providers().complete(
             provider, [{"role": "system", "content": system},
                        {"role": "user", "content": prompt}],
-            model=model, max_tokens=max_tokens, temperature=0.0)
+            model=model, max_tokens=max(int(max_tokens or 0), MAX_TOKENS),
+            temperature=0.0)
         txt = res["message"].get("content") or res["message"].get("reasoning") or ""
     except Exception:  # noqa: BLE001
         return None

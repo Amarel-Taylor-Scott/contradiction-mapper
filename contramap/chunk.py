@@ -12,18 +12,18 @@ from __future__ import annotations
 from . import engine
 
 
-def windows(text: str, max_chars: int = 6000, overlap: int = 400) -> list[str]:
+def windows(text: str, max_chars: int = 48000, overlap: int = 2000) -> list[str]:
     if len(text) <= max_chars:
         return [text]
     out, i = [], 0
-    step = max_chars - overlap
+    step = max(1, max_chars - overlap)        # never stall when overlap ≥ max_chars
     while i < len(text):
         out.append(text[i:i + max_chars])
         i += step
     return out
 
 
-def chunks_for(art, *, max_chars: int = 6000) -> list[str]:
+def chunks_for(art, *, max_chars: int = 48000) -> list[str]:
     """Review chunks for one artifact (whole when it fits; windowed when not)."""
     parts = windows(art.body, max_chars)
     if len(parts) == 1:
