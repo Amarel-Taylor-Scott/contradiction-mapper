@@ -1,7 +1,7 @@
 # contradiction-mapper
 
 > A codegraph harness that uses LLMs to review **every function, method, and
-> file** for **contradictions** — where the stated intent (name, docstring,
+> file** for **contradictions** - where the stated intent (name, docstring,
 > comments) disagrees with what the code actually does, and where two parts of a
 > codebase conflict with each other. Chunked for the LLM, ranked by severity, and
 > every finding **confirmed by a second, skeptical model** to keep precision high.
@@ -14,10 +14,10 @@ extract artifacts ─▶ internal review ─▶ cross-check ─▶ second-model 
 
 ## What it catches
 
-- **Intent vs. implementation** — *"docstring says even, code tests odd"*,
+- **Intent vs. implementation** - *"docstring says even, code tests odd"*,
   *"says ascending, sorts descending"*, *"promises never raises, divides
   unguarded"*, a name that lies, a default documented one way and set another.
-- **Cross-codebase conflicts** — the same operation implemented inconsistently in
+- **Cross-codebase conflicts** - the same operation implemented inconsistently in
   two places, conflicting assumptions/invariants, a docstring that contradicts
   another function's behavior, duplicated logic that has drifted.
 
@@ -35,15 +35,15 @@ Real output (from the seeded demo, every finding second-model **✓verified**):
 Contradiction detection is **false-positive-prone**, so precision is the whole
 game:
 
-1. **Both sides, always** — the reviewer is shown the stated intent *and* the
+1. **Both sides, always** - the reviewer is shown the stated intent *and* the
    implementation and must cite both; vague claims are rejected.
-2. **Chunking** — each function/class is reviewed as a whole semantic unit;
+2. **Chunking** - each function/class is reviewed as a whole semantic unit;
    oversized bodies are split into overlapping windows (or, optionally, the model
    proposes section boundaries) so nothing is silently truncated.
-3. **Second-model verification** — a *different* model (never the one that raised
+3. **Second-model verification** - a *different* model (never the one that raised
    the finding) re-checks each claim skeptically and defaults to "not a
    contradiction" when unsure. Verified findings are boosted; rejected ones sink.
-4. **Bounded + parallel** — a per-artifact limit and a candidate-pair cap keep
+4. **Bounded + parallel** - a per-artifact limit and a candidate-pair cap keep
    cost predictable; cross-pairs come from an inverted index, never O(n²).
 
 ## Use it
@@ -80,9 +80,20 @@ contramap/
 
 ## Notes
 
-Python today (the artifact extractor is the only language-specific part — add a
+Python today (the artifact extractor is the only language-specific part - add a
 tree-sitter/`codemap` bridge for more). The LLM layer reuses this workspace's
 provider seam (`CONTRAMAP_ENGINE_DIR` / `--provider` to point elsewhere) and the
 deterministic extraction runs offline with `--no-llm`. Pairs naturally with
 [`hybrid-graph-mapper`](https://github.com/Amarel-Taylor-Scott/hybrid-graph-mapper)
-(build the graph) — this one audits it. MIT.
+(build the graph) - this one audits it. MIT.
+
+See [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md) for foundational comment-code inconsistency, cross-examination verification, and static-analysis references.
+
+## Multi-Silo Analog 0-100 Org Brain Pipeline & Ecosystem
+
+`contradiction-mapper` drives **Epistemic Contention & Divergence** measurement across **CodeGraph** and **DocGraph** artifacts in the **CodeGraph + DocGraph + Interrogatory -> `org-brain-generator` `v0.8.0` Multi-Silo Org Brain pipeline**, mapping severity-weighted and second-model corroborated findings onto continuous `0-100%` (`0-100`) Analog Confidence, Signal Strength, and Contention scales with **`70%` (`70/100`) Default Usable Confidence** (retaining sub-`70%` uncorroborated candidates in the analog manifold with their exact `0-100` score).
+
+- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator) - MIT pure-stdlib `v0.8.0` Multi-Silo Analog `0-100` Epistemic Org Brain generator (`37+` CLI subcommands, Obsidian vault sync, STDIO + HTTP `/mcp/v1` MCP server).
+- [Interactive Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/) - Browser-based continuous `0-100%` Analog Confidence, Signal Strength, and Contention playgrounds.
+- [0-100 Analog Confidence & Contention Grader](https://teleionlabs.com/grader) - Calibrate organizational context signals across continuous `0-100` epistemic levels (`70%` Default Usable Confidence).
+- [Teleion Labs Hosted Plans & Pricing](https://teleionlabs.com/pricing) - Managed Analog Org Brain Context Vault tiers.

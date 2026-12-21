@@ -1,0 +1,23 @@
+# contradiction-mapper
+
+> Pure-stdlib-core CodeGraph and DocGraph contention review harness (`contramap`) that pairs Python AST signatures/docstrings against implementation bodies and cross-codebase siblings, calibrating continuous 0-100% Analog Confidence and Epistemic Contention signals for the Multi-Silo Org Brain pipeline.
+
+## Core Documentation & Modules
+
+- [README.md](README.md): Contention review pipeline, precision architecture, CLI and Python API quickstart, and Multi-Silo Org Brain ecosystem links.
+- [SKILL.md](SKILL.md): Agent skill quickstart, CodeGraph + DocGraph + Interrogatory -> `org-brain-generator` `v0.8.0` Multi-Silo calibration (`70%` / `70/100` Default Usable Confidence), and guardrails.
+- [ATTRIBUTION_AND_PRIOR_ART.md](ATTRIBUTION_AND_PRIOR_ART.md): Foundational comment-code inconsistency, specification-vs-implementation analysis, and cross-examination verification references.
+- [LICENSE](LICENSE): MIT License.
+- [contramap/artifacts.py](contramap/artifacts.py): Python `ast` module, class, method, and function intent/body extractor.
+- [contramap/chunk.py](contramap/chunk.py): Whole-unit and overlapping-window semantic chunker.
+- [contramap/crosscheck.py](contramap/crosscheck.py): Inverted-index same-name and lexical cross-artifact candidate pairing.
+- [contramap/verify.py](contramap/verify.py): Skeptical second-model corroboration pass.
+- [contramap/findings.py](contramap/findings.py): `Finding` scoring model, JSONL persistence, and Markdown reporting.
+- [contramap/cli.py](contramap/cli.py): Command-line interface (`contramap audit`, `contramap report`).
+
+## Multi-Silo Analog 0-100 Org Brain Pipeline & Ecosystem
+
+- [org-brain-generator](https://github.com/Amarel-Taylor-Scott/org-brain-generator): MIT pure-stdlib composable `v0.8.0` Multi-Silo Analog `0-100` Epistemic Org Brain generator fusing CodeGraph + DocGraph + Interrogatory signals (`70%` Default Usable Confidence) with `37+` CLI subcommands, Obsidian vault sync, and STDIO + HTTP `/mcp/v1` MCP server.
+- [Interactive Playgrounds](https://amarel-taylor-scott.github.io/playgrounds/): Browser-based continuous `0-100%` Analog Confidence, Signal Strength, and Contention playgrounds.
+- [0-100 Analog Confidence & Contention Grader](https://teleionlabs.com/grader): Calibrate organizational documents and repository signals across continuous `0-100` epistemic scales with `70/100` (`70%`) Default Usable Confidence.
+- [Teleion Labs Hosted Plans & Pricing](https://teleionlabs.com/pricing): Managed Analog Org Brain Context Vault tiers weighted by Indexed Context Signals (`0-100` Confidence & Strength).
